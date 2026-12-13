@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#14261d">
+<title>Menú AR · Pastas</title>
+<style>
+  @font-face { font-family:Fraunces; font-weight:800; src:url(fraunces.woff2) format('woff2'); font-display:swap; }
+  :root { --verde:#14261d; --semola:#f3e3b3; --tomate:#c0341d; --yema:#f0b429; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  html, body { height:100%; overflow:hidden; background:var(--verde); color:var(--semola); font-family:system-ui,sans-serif; touch-action:none; }
+  h1, h2, h3, .precio { font-family:Fraunces,Georgia,serif; font-weight:800; }
+  #ar { position:fixed; inset:0; overflow:hidden; }
+  .sin-camara #ar { background:radial-gradient(circle at 50% 40%, #35604a, var(--verde) 72%); }
+  #inicio { position:fixed; inset:0; z-index:5; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; padding:28px; text-align:center; background:var(--verde); }
+  h1 { font-size:clamp(2.6rem,13vw,4.5rem); line-height:1; }
+  #bajada { color:var(--yema); font-size:1.1rem; }
+  #inicio p { max-width:32ch; line-height:1.45; }
+  button, .boton { font:700 1rem system-ui,sans-serif; border:0; border-radius:99px; padding:15px 28px; cursor:pointer; background:var(--yema); color:var(--verde); text-decoration:none; text-align:center; }
+  button:disabled { opacity:.6; }
+  button:focus-visible, a:focus-visible { outline:3px solid var(--tomate); outline-offset:2px; }
+  .sec { background:transparent; color:inherit; border:1px solid currentColor; }
+  #inicio a { color:var(--yema); font-size:.9rem; }
+  .flota { position:fixed; z-index:3; top:calc(14px + env(safe-area-inset-top)); padding:10px 18px; }
+  #volver { left:14px; background:#14261de0; color:var(--semola); }
+  #ver-pedido { right:14px; background:var(--tomate); color:#fff; }
+  #ayuda { position:fixed; z-index:2; left:50%; transform:translateX(-50%); bottom:calc(20px + env(safe-area-inset-bottom)); background:#14261de0; padding:11px 18px; border-radius:99px; font-size:.95rem; white-space:nowrap; pointer-events:none; }
+  #ayuda:empty { display:none; }
+  .hoja { position:fixed; z-index:2; left:0; right:0; bottom:0; display:flex; flex-direction:column; background:var(--semola); color:var(--verde); border-radius:22px 22px 0 0; }
+  .cuerpo { overflow:auto; touch-action:pan-y; padding:16px 20px 12px; }
+  .pie { display:flex; gap:10px; align-items:center; padding:10px 20px calc(14px + env(safe-area-inset-bottom)); border-top:1px solid #14261d26; }
+  #ficha { height:52%; }
+  #ficha .cuerpo { flex:1; }
+  h2 { font-size:1.7rem; }
+  #f-unidad { color:var(--tomate); font-weight:700; }
+  #f-desc { margin-top:4px; }
+  h3 { font-size:.95rem; margin:12px 0 6px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .chip { font-size:.85rem; font-weight:600; padding:8px 13px; background:transparent; color:var(--verde); border:1px solid #14261d55; }
+  .chip[aria-pressed="true"] { background:var(--verde); color:var(--semola); border-color:var(--verde); }
+  .cantidad { display:flex; align-items:center; gap:10px; font-weight:700; }
+  .cantidad button { width:40px; height:40px; padding:0; }
+  #agregar { flex:1; padding-inline:12px; background:var(--tomate); color:#fff; }
+  #pedido { z-index:4; top:0; border-radius:0; }
+  #pedido .cuerpo { flex:1; padding-top:calc(20px + env(safe-area-inset-top)); }
+  #lineas { list-style:none; margin-top:10px; }
+  #lineas li { display:grid; grid-template-columns:1fr auto auto; gap:10px; align-items:center; padding:10px 0; border-bottom:1px solid #14261d26; }
+  .precio { font-size:1.3rem; margin-right:auto; white-space:nowrap; }
+  #cerrar-pedido { padding-inline:18px; }
+  #enviar { padding-inline:18px; background:#1f8f4e; color:#fff; }
+  @media (orientation:landscape) {
+    #ficha { left:auto; top:0; height:auto; width:44%; border-radius:22px 0 0 22px; }
+  }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+  "mindar-image-three": "https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-three.prod.js"
+} }
+</script>
+</head>
+<body>
+<div id="ar"></div>
+
+<main id="inicio">
+  <h1 id="titulo">Menú AR</h1>
+  <p id="bajada"></p>
+  <p>Apuntá la cámara al marcador, tocá el plato y armá tu pedido.</p>
+  <button id="btn-ar">Abrir menú AR</button>
+  <button id="btn-3d" class="sec">Ver sin cámara</button>
+  <p id="error" role="alert" hidden>Revisá el permiso de cámara del navegador, o usá “Ver sin cámara”.</p>
+  <a href="marcador.jpg" target="_blank">Ver el marcador</a>
+</main>
+
+<div id="hud" hidden>
+  <button id="volver" class="flota" hidden>← Volver</button>
+  <button id="ver-pedido" class="flota" hidden></button>
+  <p id="ayuda" role="status"></p>
+
+  <section id="ficha" class="hoja" hidden>
+    <div id="ficha-cuerpo" class="cuerpo">
+      <h2 id="f-nombre"></h2>
+      <p id="f-unidad"></p>
+      <p id="f-desc"></p>
+      <h3 id="f-opcion-titulo"></h3><div id="f-opcion" class="chips"></div>
+      <h3>Salsa</h3><div id="f-salsa" class="chips"></div>
+      <h3>Queso</h3><div id="f-queso" class="chips"></div>
+    </div>
+    <div class="pie">
+      <div class="cantidad">
+        <button id="menos" aria-label="Menos">−</button><span id="f-cant">1</span><button id="mas" aria-label="Más">+</button>
+      </div>
+      <button id="agregar"></button>
+    </div>
+  </section>
+
+  <section id="pedido" class="hoja" hidden>
+    <div class="cuerpo">
+      <h2>Mi pedido</h2>
+      <ul id="lineas"></ul>
+      <p style="margin-top:14px"><button id="vaciar" class="chip">Vaciar pedido</button></p>
+    </div>
+    <div class="pie">
+      <span id="total" class="precio"></span>
+      <button id="cerrar-pedido" class="sec">Seguir</button>
+      <a id="enviar" class="boton" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </section>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{
+  "local": "NMFT Pastas",
+  "bajada": "Pastas frescas hechas en el día",
+  "moneda": "$",
+  "whatsapp": "",
+  "destacada": { "pasta": "tallarines", "salsa": "bolognesa" },
+  "queso": { "nombre": "Queso rallado", "precio": 800 },
+  "pastas": [
+    { "id": "tallarines", "nombre": "Tallarines", "forma": "cinta", "unidad": "porción 250 g", "precio": 3200, "descripcion": "Cortados finitos, bien al huevo.", "salsa": "bolognesa",
+      "opcion": { "titulo": "Masa", "tipo": "masa", "valores": [ { "nombre": "Al huevo", "color": "#f2c14e" }, { "nombre": "Espinaca", "color": "#6f9a3a" }, { "nombre": "Morrón", "color": "#e0702f" } ] } },
+    { "id": "ravioles", "nombre": "Ravioles", "forma": "raviol", "unidad": "plancha", "precio": 5200, "descripcion": "La plancha de los domingos.", "salsa": "fileto",
+      "opcion": { "titulo": "Relleno", "tipo": "relleno", "valores": [ { "nombre": "Ricota y nuez", "color": "#efe3c2" }, { "nombre": "Verdura", "color": "#4f7a32" }, { "nombre": "Pollo y verdura", "color": "#b9a35a" } ] } },
+    { "id": "sorrentinos", "nombre": "Sorrentinos", "forma": "sorrentino", "unidad": "docena", "precio": 6800, "descripcion": "Grandes, redondos y bien rellenos.", "salsa": "rosa",
+      "opcion": { "titulo": "Relleno", "tipo": "relleno", "valores": [ { "nombre": "Jamón y queso", "color": "#e68a86" }, { "nombre": "Calabaza", "color": "#e58a1f" }, { "nombre": "Muzzarella y albahaca", "color": "#f6efd8" } ] } },
+    { "id": "noquis", "nombre": "Ñoquis", "forma": "noqui", "unidad": "1/2 kg", "precio": 3600, "descripcion": "Livianos, con sus rayitas.", "salsa": "estofado",
+      "opcion": { "titulo": "Masa", "tipo": "masa", "valores": [ { "nombre": "Papa", "color": "#f3d27a" }, { "nombre": "Calabaza", "color": "#ec9a2c" }, { "nombre": "Espinaca", "color": "#769b41" } ] } },
+    { "id": "capelettis", "nombre": "Capelettis", "forma": "capeletti", "unidad": "1/2 kg", "precio": 5600, "descripcion": "Chiquitos, para salsa o caldo.", "salsa": "crema",
+      "opcion": { "titulo": "Relleno", "tipo": "relleno", "valores": [ { "nombre": "Carne", "color": "#7a3b22" }, { "nombre": "Pollo", "color": "#c9a25e" } ] } },
+    { "id": "agnolottis", "nombre": "Agnolottis", "forma": "agnolotti", "unidad": "docena", "precio": 5800, "descripcion": "Medias lunas con repulgue.", "salsa": "manteca",
+      "opcion": { "titulo": "Relleno", "tipo": "relleno", "valores": [ { "nombre": "Calabaza y queso", "color": "#e58a1f" }, { "nombre": "Espinaca", "color": "#4f7a32" } ] } },
+    { "id": "canelones", "nombre": "Canelones", "forma": "canelon", "unidad": "3 unidades", "precio": 6200, "descripcion": "Listos para gratinar.", "salsa": "fileto",
+      "opcion": { "titulo": "Relleno", "tipo": "relleno", "valores": [ { "nombre": "Verdura", "color": "#4f7a32" }, { "nombre": "Carne", "color": "#7a3b22" }, { "nombre": "Choclo", "color": "#f2c531" } ] } },
+    { "id": "lasana", "nombre": "Lasaña", "forma": "lasana", "unidad": "porción", "precio": 7400, "descripcion": "Capas y capas, para compartir o no.", "salsa": "bolognesa",
+      "opcion": { "titulo": "Relleno", "tipo": "relleno", "valores": [ { "nombre": "Carne, jamón y queso", "color": "#8c4327" }, { "nombre": "Verdura y ricota", "color": "#5c8438" } ] } }
+  ],
+  "salsas": [
+    { "id": "fileto", "nombre": "Fileto", "precio": 2200, "color": "#c62f1c", "hojas": true },
+    { "id": "bolognesa", "nombre": "Bolognesa", "precio": 3200, "color": "#a92b17", "trozos": "#6b3018" },
+    { "id": "estofado", "nombre": "Estofado", "precio": 3800, "color": "#8c2114", "trozos": "#4d2314", "grandes": true },
+    { "id": "crema", "nombre": "Crema", "precio": 2600, "color": "#f7ecd0" },
+    { "id": "rosa", "nombre": "Salsa rosa", "precio": 2600, "color": "#ec8a5e" },
+    { "id": "pesto", "nombre": "Pesto", "precio": 3000, "color": "#4e7d1f", "trozos": "#d9c98a" },
+    { "id": "cuatroquesos", "nombre": "Cuatro quesos", "precio": 3400, "color": "#f3c64f" },
+    { "id": "manteca", "nombre": "Manteca y salvia", "precio": 2400, "color": "#e3a62a", "hojas": true }
+  ]
+}
